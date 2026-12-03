@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería El KB | Registro</title>
+    <link rel="stylesheet" href="css/registro.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="form-container">
+        <div class="logo-header">
+            <img src="imagenes/logo.jpeg" alt="Barbería El KB">
+        </div>
+        <p class="title">Crear Cuenta</p>
+        <p class="message">Regístrate para agendar tus citas y comprar productos.</p>
+        <p id="msgError" class="message" style="color:#c0392b; display:none;"></p>
+
+        <form class="form" method="post" action="/registro">
+            <div class="flex">
+                <label>
+                    <span>Nombres</span>
+                    <input class="input" type="text" name="nombres" placeholder="Tus nombres" required>
+                </label>
+                <label>
+                    <span>Apellidos</span>
+                    <input class="input" type="text" name="apellidos" placeholder="Tus apellidos" required>
+                </label>
+            </div>
+            
+            <label>
+                <span>Correo electrónico</span>
+                <input class="input" type="email" name="correo" placeholder="tucorreo@ejemplo.com" required>
+            </label>
+            
+            <label>
+                <span>Documento</span>
+                <input class="input" type="number" name="documento" placeholder="Número de identidad" required>
+            </label>
+            
+            <label>
+                <span>Teléfono</span>
+                <input class="input" type="text" name="telefono" placeholder="Tu teléfono" required>
+            </label>
+            
+            <label>
+                <span>Contraseña</span>
+                <input class="input" type="password" name="password" placeholder="********" required>
+            </label>
+            
+            <label>
+                <span>Confirmar contraseña</span>
+                <input class="input" type="password" name="confirmPassword" placeholder="********" required>
+            </label>
+            
+            <button class="submit" type="submit">Registrarse</button>
+        </form>
+        
+        <p class="bottom-text">
+            ¿Ya tienes una cuenta? <a href="inicio_seccion.html">Iniciar sesión</a>
+        </p>
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const error = params.get('error');
+        if (error) {
+            const el = document.getElementById('msgError');
+            el.textContent = error;
+            el.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

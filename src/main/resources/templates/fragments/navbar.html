@@ -1,0 +1,77 @@
+<nav class="navbar navbar-dark site-nav sticky-top" th:fragment="navbar">
+    <div class="container">
+        <a class="navbar-brand brand-mark" th:href="@{/index.html}">
+            <img th:src="@{/imagenes/logo.jpeg}" alt="Barbería El KB" class="logo-img me-2">
+            <span>Barbería El KB</span>
+        </a>
+        <ul class="navbar-nav ms-auto d-none d-lg-flex flex-row align-items-center gap-2"
+            th:if="${menusNav != null and !menusNav.empty}">
+            <li class="nav-item" th:each="item, iter : ${menusNav}"
+                th:if="${item.ruta != '/logout' and iter.index < 3}">
+                <a class="nav-link" th:href="${item.ruta}">
+                    <i th:class="'fa-solid ' + ${item.icono}"></i>
+                    <span th:text="${item.nombre}">Menú</span>
+                </a>
+            </li>
+        </ul>
+        <button class="navbar-toggler ms-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuDinamico"
+                aria-controls="menuDinamico" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end nav-offcanvas text-bg-dark" tabindex="-1" id="menuDinamico" aria-labelledby="menuDinamicoLabel">
+            <div class="offcanvas-header border-bottom border-secondary-subtle">
+                <h5 class="offcanvas-title" id="menuDinamicoLabel">Menú</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav gap-2" th:if="${menusNav != null and !menusNav.empty}">
+                    <li class="nav-item d-flex align-items-center mb-2" th:if="${usuarioNav != null}">
+                    <a class="nav-link d-flex align-items-center gap-2 py-1"
+                       th:if="${rolNav == 'CLIENTE' or rolNav == 'BARBERO'}"
+                       th:href="@{/mi-perfil.html}"
+                       title="Mi perfil">
+                        <img th:if="${usuarioNav.fotoUrl != null and !usuarioNav.fotoUrl.isEmpty()}"
+                             th:src="@{${usuarioNav.fotoUrl}}"
+                             alt="Perfil"
+                             style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #c9a227;">
+                        <span th:unless="${usuarioNav.fotoUrl != null and !usuarioNav.fotoUrl.isEmpty()}"
+                              style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#333;color:#c9a227;border:2px solid #c9a227;">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <span th:text="${usuarioNav.nombres}">Usuario</span>
+                    </a>
+                    <span class="nav-link d-flex align-items-center gap-2 py-1"
+                          th:unless="${rolNav == 'CLIENTE' or rolNav == 'BARBERO'}">
+                        <img th:if="${usuarioNav.fotoUrl != null and !usuarioNav.fotoUrl.isEmpty()}"
+                             th:src="@{${usuarioNav.fotoUrl}}"
+                             alt="Perfil"
+                             style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #c9a227;">
+                        <span th:unless="${usuarioNav.fotoUrl != null and !usuarioNav.fotoUrl.isEmpty()}"
+                              style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#333;color:#c9a227;border:2px solid #c9a227;">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <span th:text="${usuarioNav.nombres}">Usuario</span>
+                    </span>
+                </li>
+                <li class="nav-item" th:each="item, iter : ${menusNav}"
+                    th:if="${item.ruta == '/logout' or iter.index >= 3}">
+                    <a th:if="${item.ruta == '/logout'}" class="btn btn-gold w-100 mt-2" th:href="@{/logout}">
+                        <i th:class="'fa-solid ' + ${item.icono}"></i>
+                        <span th:text="${item.nombre}">Cerrar sesión</span>
+                    </a>
+                    <a th:unless="${item.ruta == '/logout'}" class="nav-link" th:href="${item.ruta}">
+                        <i th:class="'fa-solid ' + ${item.icono}"></i>
+                        <span th:text="${item.nombre}">Menú</span>
+                    </a>
+                </li>
+                </ul>
+                <div class="d-flex flex-column gap-2" th:if="${menusNav == null or menusNav.empty}">
+                    <a class="nav-link" th:href="@{/catalogo.html}">Catálogo</a>
+                    <a class="nav-link" th:href="@{/carrito.html}">Carrito</a>
+                    <a class="btn btn-outline-light" th:href="@{/index.html}">Volver al inicio</a>
+                    <a class="btn btn-gold" th:href="@{/inicio_seccion.html}">Iniciar sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

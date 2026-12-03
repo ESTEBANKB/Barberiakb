@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería El KB | Mis Citas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/barber-shop.css}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <main class="section-block section-soft">
+        <div class="container">
+            <div class="section-heading">
+                <span>Mis citas</span>
+                <h2>Estas son tus reservas activas y previas</h2>
+            </div>
+
+            <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+            <div class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></div>
+
+            <div class="alert alert-light" th:if="${citas == null or citas.empty}">
+                Aún no tienes citas. <a th:href="@{/agendar-cita.html}">Agenda tu primera cita</a>.
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6" th:each="cita : ${citas}">
+                    <article class="feature-card">
+                        <p class="product-tag"
+                           th:text="${cita.estado == 'no_asistio' ? 'No asistió' : cita.estado}"></p>
+                        <h3 th:text="${cita.servicio != null ? cita.servicio.nombre : 'Servicio'}"></h3>
+                        <p>
+                            <strong>Fecha:</strong>
+                            <span th:text="${cita.fechaHora != null ? #temporals.format(cita.fechaHora, 'dd/MM/yyyy hh:mm a') : '-'}"></span>
+                        </p>
+                        <p>
+                            <strong>Barbero:</strong>
+                            <span th:text="${cita.barbero != null ? cita.barbero.nombres + ' ' + cita.barbero.apellidos : '-'}"></span>
+                        </p>
+                        <p>
+                            <strong>Estado:</strong>
+                            <span th:text="${cita.estado == 'no_asistio' ? 'No asistió' : cita.estado}"></span>
+                        </p>
+                        <p th:if="${cita.notas != null and !cita.notas.isEmpty()}">
+                            <strong>Notas:</strong>
+                            <span th:text="${cita.notas}"></span>
+                        </p>
+                        <div class="d-flex flex-column gap-2 mt-3">
+                            <a class="btn btn-gold"
+                               th:href="@{/chat.html(citaId=${cita.idCita})}">Chatear con el barbero</a>
+                            <a class="btn btn-outline-dark"
+                               th:if="${cita.estado == 'pendiente' or cita.estado == 'confirmada'}"
+                               th:href="@{/citas/{id}/reprogramar(id=${cita.idCita})}">Cambiar hora</a>
+                            <form th:if="${cita.estado == 'pendiente' or cita.estado == 'confirmada'}"
+                                  th:action="@{/citas/{id}/cancelar(id=${cita.idCita})}"
+                                  method="post">
+                                <button type="submit" class="btn btn-dark w-100">Cancelar cita</button>
+                            </form>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

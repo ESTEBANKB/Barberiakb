@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de compras | Barbería El KB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/barber-shop.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="section-block section-soft">
+    <div class="container">
+        <div class="section-heading">
+            <span>Carrito</span>
+            <h2>Tu pedido</h2>
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <div class="row g-4" th:if="${items != null and !items.isEmpty()}">
+            <div class="col-lg-8">
+                <div class="feature-card">
+                    <div th:each="producto : ${items}" class="d-flex gap-3 align-items-center border-bottom py-3">
+                        <img th:src="${producto.fotoUrl != null and !#strings.isEmpty(producto.fotoUrl) ? producto.fotoUrl : '/imagenes/logo.jpeg'}"
+                             alt="Producto"
+                             class="cart-product-image">
+                        <div class="flex-grow-1">
+                            <h5 class="mb-1" th:text="${producto.nombre}"></h5>
+                            <p class="mb-1">$<span th:text="${producto.precio}"></span> c/u</p>
+                            <form th:action="@{/carrito/actualizar}" method="post" class="d-flex align-items-center gap-2">
+                                <input type="hidden" name="idProducto" th:value="${producto.idProducto}">
+                                <label class="mb-0">Cantidad</label>
+                                <input type="number" name="cantidad" min="1" th:value="${carrito[producto.idProducto]}" class="form-control" style="max-width: 90px;">
+                                <button class="btn btn-outline-dark btn-sm" type="submit">Actualizar</button>
+                            </form>
+                        </div>
+                        <form th:action="@{/carrito/quitar}" method="post">
+                            <input type="hidden" name="idProducto" th:value="${producto.idProducto}">
+                            <button class="btn btn-outline-danger btn-sm" type="submit">Quitar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <article class="feature-card">
+                    <h3>Resumen</h3>
+                    <p class="d-flex justify-content-between"><span>Subtotal</span><strong>$<span th:text="${total}"></span></strong></p>
+                    <p class="d-flex justify-content-between"><span>Pago</span><strong>Transferencia</strong></p>
+                    <hr>
+                    <p class="d-flex justify-content-between"><span>Total</span><strong>$<span th:text="${total}"></span></strong></p>
+
+                    <div class="alert alert-light mt-3" th:if="${configPago != null and configPago.numeroCuenta != null and !#strings.isEmpty(configPago.numeroCuenta)}">
+                        <p class="mb-2"><strong>Transfiere a esta cuenta:</strong></p>
+                        <p class="mb-2" th:text="${configPago.numeroCuenta}"></p>
+                        <div th:if="${configPago.qrUrl != null and !#strings.isEmpty(configPago.qrUrl)}">
+                            <p class="mb-2"><strong>QR de pago</strong></p>
+                            <img th:src="${configPago.qrUrl}" alt="QR de pago" class="img-fluid rounded"
+                                 style="max-height: 220px; object-fit: contain; width: 100%; background: #fff;">
+                        </div>
+                    </div>
+                    <div class="alert alert-warning mt-3" th:if="${configPago == null or configPago.numeroCuenta == null or #strings.isEmpty(configPago.numeroCuenta)}">
+                        Aún no hay datos de cuenta configurados. Si tienes dudas, contacta a la barbería antes de pagar.
+                    </div>
+
+                    <form th:action="@{/carrito/checkout}" method="post" enctype="multipart/form-data" class="mt-3">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre completo</label>
+                            <input type="text" name="nombre" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Teléfono</label>
+                            <input type="text" name="telefono" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Correo</label>
+                            <input type="email" name="correo" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comprobante de transferencia</label>
+                            <input type="file" name="comprobante" class="form-control" accept="image/*">
+                        </div>
+                        <button class="btn btn-gold w-100" type="submit">Enviar pedido</button>
+                    </form>
+                </article>
+            </div>
+        </div>
+
+        <div class="alert alert-light" th:if="${items == null or items.isEmpty()}">
+            Tu carrito está vacío. Mira el catálogo y agrega productos.
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

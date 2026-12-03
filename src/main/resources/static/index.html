@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería El KB | Inicio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/barber-shop.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand brand-mark" href="#inicio">
+                <img src="imagenes/logo.jpeg" alt="Barbería El KB" class="logo-img me-2">
+                <span>Barbería El KB</span>
+            </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeria">Cortes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="inicio_seccion.html">Iniciar sesión</a></li>
+                    <li class="nav-item"><a class="nav-link" href="registro.html">Crear cuenta</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero-section" id="inicio">
+            <div class="hero-overlay"></div>
+            <div class="container position-relative">
+                <div class="row align-items-center gy-5">
+                    <div class="col-lg-7">
+                        <div class="eyebrow">Portada oficial del sistema</div>
+                        <h1>Barbería El KB, todo lo que necesitas en un solo lugar</h1>
+                        <p class="hero-copy">Gestiona servicios, agenda, clientes y productos con una experiencia clara para usuarios y administradores.</p>
+                        <div class="hero-actions d-flex flex-wrap gap-3">
+                            <a class="btn btn-gold" href="inicio_seccion.html">Iniciar sesión</a>
+                            <a class="btn btn-outline-light" href="registro.html">Crear cuenta</a>
+                        </div>
+                        <div class="hero-points mt-4">
+                            <span><i class="fa-solid fa-shield-halved"></i> Acceso por roles</span>
+                            <span><i class="fa-solid fa-calendar-check"></i> Reservas rápidas</span>
+                            <span><i class="fa-solid fa-box-open"></i> Ventas y productos</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="hero-panel">
+                            <div class="panel-top">
+                                <span class="panel-chip">Barbería El KB</span>
+                                <span class="panel-status">En línea</span>
+                            </div>
+                            <h2>Bienvenido</h2>
+                            <p>El sistema centraliza la operación de la barbería con una base lista para crecer.</p>
+                            <div class="panel-grid">
+                                <div>
+                                    <strong>4</strong>
+                                    <span>roles base</span>
+                                </div>
+                                <div>
+                                    <strong>3</strong>
+                                    <span>servicios iniciales</span>
+                                </div>
+                                <div>
+                                    <strong>1</strong>
+                                    <span>panel principal</span>
+                                </div>
+                                <div>
+                                    <strong>100%</strong>
+                                    <span>estructura modular</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block section-soft" id="servicios">
+            <div class="container">
+                <div class="section-heading">
+                    <span>Servicios</span>
+                    <h2>Todo lo que necesita lo tiene Barbería El KB</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                            <a class="feature-link" href="#galeria" aria-label="Ver galería de cortes">
+                            <article class="feature-card">
+                                <div class="feature-icon"><i class="fa-solid fa-scissors"></i></div>
+                                <h3>Cortes</h3>
+                                <p>Mira los trabajos de la barbería. Si quieres el precio y agendar, entra a servicios.</p>
+                            </article>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="feature-card">
+                            <div class="feature-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                            <h3>Citas</h3>
+                            <p>Reservas organizadas por cliente, barbero, fecha y servicio para evitar desorden.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="feature-card">
+                            <div class="feature-icon"><i class="fa-solid fa-wallet"></i></div>
+                            <h3>Ventas</h3>
+                            <p>Registro de productos, cobros y detalle de venta para control interno y caja.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-galeria section-block" id="galeria">
+            <div class="container">
+                <div class="section-heading">
+                    <span>Galería</span>
+                    <h2>Así se ven nuestros cortes</h2>
+                </div>
+                <p class="text-center mb-4">Puedes ver el trabajo sin registrarte. Si te gusta, crea tu cuenta y agenda.</p>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <img src="imagenes/cortes/corte1.jpeg" alt="Corte 1" class="gallery-img img-fluid">
+                    </div>
+                    <div class="col-md-4">
+                        <img src="imagenes/cortes/corte2.jpeg" alt="Corte 2" class="gallery-img img-fluid">
+                    </div>
+                    <div class="col-md-4">
+                        <img src="imagenes/cortes/corte3.jpeg" alt="Corte 3" class="gallery-img img-fluid">
+                    </div>
+                    <div class="col-md-4">
+                        <img src="imagenes/cortes/corte4.jpeg" alt="Corte 4" class="gallery-img img-fluid">
+                    </div>
+                    <div class="col-md-4">
+                        <img src="imagenes/cortes/corte5.jpeg" alt="Corte 5" class="gallery-img img-fluid">
+                    </div>
+                    <div class="col-md-4">
+                        <img src="imagenes/cortes/corte6.jpeg" alt="Corte 6" class="gallery-img img-fluid">
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a class="btn btn-gold" href="cortes.html">Ver precios y servicios</a>
+                    <a class="btn btn-outline-light" href="registro.html">Crear cuenta</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" id="productos">
+            <div class="container">
+                <div class="section-heading">
+                    <span>Productos</span>
+                    <h2>Ventas listas para escalar</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <article class="product-card">
+                            <p class="product-tag">Cuidado capilar</p>
+                            <h3>Cera para peinar</h3>
+                            <p>Producto de fijación para acabado profesional.</p>
+                            <strong>$40.000</strong>
+                        </article>
+                    </div>
+                    <div class="col-lg-4">
+                        <article class="product-card">
+                            <p class="product-tag">Higiene premium</p>
+                            <h3>Shampoo premium</h3>
+                            <p>Limpieza y cuidado con presentación para venta directa.</p>
+                            <strong>$55.000</strong>
+                        </article>
+                    </div>
+                    <div class="col-lg-4">
+                        <article class="product-card">
+                            <p class="product-tag">Barba</p>
+                            <h3>Aceite para barba</h3>
+                            <p>Hidratación y brillo para complementar el servicio.</p>
+                            <strong>$60.000</strong>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block section-soft" id="inicio-sesion">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span>Acceso</span>
+                    <h2>Inicia sesión</h2>
+                </div>
+                <div class="row justify-content-center g-4">
+                    <div class="col-lg-5">
+                        <article class="auth-card">
+                            <div class="auth-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+                            <h3>Iniciar sesión</h3>
+                            <p>bienvenido</p>
+                            <a href="inicio_seccion.html" class="btn btn-dark w-100">Ir a iniciar sesión</a>
+                        </article>
+                    </div>
+                    <div class="col-lg-5">
+                        <article class="auth-card auth-card-accent">
+                            <div class="auth-icon"><i class="fa-solid fa-user-plus"></i></div>
+                            <h3>Crear cuenta</h3>
+                            <p>se parte de la familia BARBERIA EL KB</p>
+                            <a href="registro.html" class="btn btn-gold w-100">Crear cuenta</a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" id="crear-cuenta">
+            <div class="container">
+                <div class="cta-strip">
+                    <div>
+                        <span class="cta-label">Siguiente paso</span>
+                        <h2>crea tu perfil y agenda tu citas</h2>
+                    </div>
+                    <a class="btn btn-outline-light" href="#inicio">Volver arriba</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <p class="mb-0">&copy; 2026 Barbería El KB. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="https://www.instagram.com/barberiakb/" target="_blank" rel="noreferrer">Instagram</a>
+                <a href="https://www.facebook.com/profile.php?id=100066878616925&locale=es_LA" target="_blank" rel="noreferrer">Facebook</a>
+                <a href="https://wa.me/573193951288" target="_blank" rel="noreferrer">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

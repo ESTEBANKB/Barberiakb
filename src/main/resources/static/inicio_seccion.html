@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería El KB | Iniciar Sesión</title>
+    <link rel="stylesheet" href="css/registro.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="form-container">
+        <div class="logo-header">
+            <img src="imagenes/logo.jpeg" alt="Barbería El KB">
+        </div>
+        <p class="title">Iniciar Sesión</p>
+        <p class="message">Bienvenido de nuevo al sistema</p>
+
+        <div id="error-message" style="display:none; color: #d9534f; margin-bottom: 12px; font-weight: 600;"></div>
+        <div id="success-message" style="display:none; color: #5cb85c; margin-bottom: 12px; font-weight: 600;"></div>
+        
+        <form class="form" action="/login" method="post">
+            <label>
+                <span>Correo electrónico</span>
+                <input type="email" class="input" name="correo" placeholder="tucorreo@ejemplo.com" required>
+            </label>
+            <label>
+                <span>Contraseña</span>
+                <input type="password" class="input" name="password" placeholder="********" required>
+            </label>
+            <button class="form-btn" type="submit">Entrar</button>
+        </form>
+
+        <p class="bottom-text" style="margin-top: 10px;">
+            <a href="/recuperar-password.html">¿Olvidaste tu contraseña?</a>
+        </p>
+        
+        <p class="bottom-text">
+            ¿No tienes una cuenta? <a href="registro.html">Regístrate</a>
+        </p>
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const error = params.get('error');
+        const mensaje = params.get('mensaje');
+        const errorBox = document.getElementById('error-message');
+        const successBox = document.getElementById('success-message');
+        if (error && errorBox) {
+            errorBox.textContent = decodeURIComponent(error);
+            errorBox.style.display = 'block';
+        }
+        if (mensaje && successBox) {
+            successBox.textContent = decodeURIComponent(mensaje);
+            successBox.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

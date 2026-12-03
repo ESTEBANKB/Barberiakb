@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería El KB | Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/barber-shop.css}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <main class="section-block section-soft">
+        <div class="container">
+            <div class="section-heading d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div>
+                    <span>Chat</span>
+                    <h2>Conversaciones vinculadas a tus citas</h2>
+                </div>
+                <a class="btn btn-dark" th:href="${dashboardUrl}">Volver al panel</a>
+            </div>
+
+            <div id="chatAlert" class="alert alert-warning d-none" role="alert"></div>
+
+            <div class="chat-layout">
+                <aside class="chat-sidebar feature-card">
+                    <h3 class="h6 mb-3">Conversaciones</h3>
+                    <div id="listaConversaciones" class="chat-list"></div>
+                    <p id="emptyConversaciones" class="text-muted small mb-0 d-none">
+                        No hay chats aún. Ábrelos desde Mis citas o Citas del barbero.
+                    </p>
+                </aside>
+
+                <section class="chat-panel feature-card">
+                    <div class="chat-panel-header">
+                        <h3 id="chatTitulo" class="h5 mb-0">Selecciona una conversación</h3>
+                        <p id="chatSubtitulo" class="text-muted small mb-0"></p>
+                    </div>
+                    <div id="mensajesBox" class="chat-messages"></div>
+                    <form id="formMensaje" class="chat-composer">
+                        <input type="text" id="inputMensaje" class="form-control" maxlength="500"
+                               placeholder="Escribe un mensaje..." disabled>
+                        <button type="submit" class="btn btn-gold" id="btnEnviar" disabled>Enviar</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script th:inline="javascript">
+        const citaIdInicial = /*[[${citaId}]]*/ null;
+
+        const listaEl = document.getElementById('listaConversaciones');
+        const emptyEl = document.getElementById('emptyConversaciones');
+        const mensajesBox = document.getElementById('mensajesBox');
+        const chatTitulo = document.getElementById('chatTitulo');
+        const chatSubtitulo = document.getElementById('chatSubtitulo');
+        const formMensaje = document.getElementById('formMensaje');
+        const inputMensaje = document.getElementById('inputMensaje');
+        const btnEnviar = document.getElementById('btnEnviar');
+        const chatAlert = document.getElementById('chatAlert');
+
+        let conversacionActiva = null;
+        let pollTimer = null;
+        let ultimoCount = 0;
+
+        function mostrarError(msg) {
+            chatAlert.textContent = msg;
+            chatAlert.classList.remove('d-none');
+        }
+
+        function ocultarError() {
+            chatAlert.classList.add('d-none');
+        }
+
+        async function api(url, options = {}) {
+            const res = await fetch(url, {
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+                ...options
+            });
+            if (res.status === 401) {
+                window.location.href = '/inicio_seccion.html';
+                throw new Error('No autenticado');
+            }
+            if (!res.ok) {
+                let detalle = 'Error en la solicitud';
+                try {
+                    const body = await res.json();
+                    detalle = body.error || body.detail || body.message || detalle;
+                } catch (_) {}
+                throw new Error(detalle);
+            }
+            if (res.status === 204) return null;
+            return res.json();
+        }
+
+        function formatearFecha(valor) {
+            if (!valor) return '';
+            return new Date(valor).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' });
+        }
+
+        function escapeHtml(text) {
+            return String(text)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;');
+        }
+
+        function renderConversaciones(items) {
+            listaEl.innerHTML = '';
+            if (!items.length) {
+                emptyEl.classList.remove('d-none');
+                return;
+            }
+            emptyEl.classList.add('d-none');
+            items.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'chat-list-item' + (conversacionActiva && conversacionActiva.idConversacion === item.idConversacion ? ' active' : '');
+                btn.innerHTML = `
+                    <strong>${item.nombreOtroParticipante || 'Chat'}</strong>
+                    <span>${item.nombreServicio || ''} · ${item.estadoCita || ''}</span>
+                    <small>${formatearFecha(item.fechaCita)}</small>
+                `;
+                btn.addEventListener('click', () => seleccionarConversacion(item));
+                listaEl.appendChild(btn);
+            });
+        }
+
+        function renderMensajes(mensajes) {
+            mensajesBox.innerHTML = '';
+            mensajes.forEach(m => {
+                const div = document.createElement('div');
+                div.className = 'chat-bubble ' + (m.mio ? 'mine' : 'theirs');
+                div.innerHTML = `
+                    <div class="chat-bubble-meta">${m.nombreRemitente || ''} · ${formatearFecha(m.fechaEnvio)}</div>
+                    <div>${escapeHtml(m.cuerpo)}</div>
+                `;
+                mensajesBox.appendChild(div);
+            });
+            mensajesBox.scrollTop = mensajesBox.scrollHeight;
+            ultimoCount = mensajes.length;
+        }
+
+        async function seleccionarConversacion(item) {
+            conversacionActiva = item;
+            chatTitulo.textContent = item.nombreOtroParticipante || 'Conversación';
+            chatSubtitulo.textContent = `${item.nombreServicio || ''} · ${formatearFecha(item.fechaCita)} · ${item.estadoCita || ''}`;
+            inputMensaje.disabled = false;
+            btnEnviar.disabled = false;
+            await cargarMensajes(true);
+            await cargarConversaciones();
+            reiniciarPoll();
+        }
+
+        async function cargarConversaciones() {
+            const items = await api('/api/chat/conversaciones');
+            renderConversaciones(items);
+            return items;
+        }
+
+        async function cargarMensajes(forzarScroll) {
+            if (!conversacionActiva) return;
+            const mensajes = await api(`/api/chat/conversaciones/${conversacionActiva.idConversacion}/mensajes`);
+            if (mensajes.length !== ultimoCount || forzarScroll) {
+                renderMensajes(mensajes);
+            }
+        }
+
+        function reiniciarPoll() {
+            if (pollTimer) clearInterval(pollTimer);
+            pollTimer = setInterval(() => {
+                cargarMensajes(false).catch(() => {});
+                cargarConversaciones().catch(() => {});
+            }, 4000);
+        }
+
+        formMensaje.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!conversacionActiva) return;
+            const cuerpo = inputMensaje.value.trim();
+            if (!cuerpo) return;
+            try {
+                ocultarError();
+                await api(`/api/chat/conversaciones/${conversacionActiva.idConversacion}/mensajes`, {
+                    method: 'POST',
+                    body: JSON.stringify({ cuerpo })
+                });
+                inputMensaje.value = '';
+                await cargarMensajes(true);
+            } catch (err) {
+                mostrarError(err.message);
+            }
+        });
+
+        async function init() {
+            try {
+                ocultarError();
+                let items = await cargarConversaciones();
+                if (citaIdInicial) {
+                    const abierta = await api('/api/chat/conversaciones', {
+                        method: 'POST',
+                        body: JSON.stringify({ idCita: Number(citaIdInicial) })
+                    });
+                    items = await cargarConversaciones();
+                    const match = items.find(i => i.idConversacion === abierta.idConversacion) || abierta;
+                    await seleccionarConversacion(match);
+                } else if (items.length === 1) {
+                    await seleccionarConversacion(items[0]);
+                } else {
+                    reiniciarPoll();
+                }
+            } catch (err) {
+                mostrarError(err.message || 'No se pudo cargar el chat');
+            }
+        }
+
+        init();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

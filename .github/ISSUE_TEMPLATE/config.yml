@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Preguntas generales
+    url: https://github.com/johangarcia23251-lab/BarberiaElKB/discussions
+    about: Para dudas generales sobre el proyecto, arquitectura o uso.
